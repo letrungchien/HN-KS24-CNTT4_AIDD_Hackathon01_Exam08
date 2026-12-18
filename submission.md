@@ -385,5 +385,56 @@ Thao tác trên giao diện: bấm "Hoàn thành" ở #3, nhập Điểm dùng 1
 Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status` và `npm run build` (trong `frontend/`). Ghi 1–2 câu nhận xét: có tệp nào bị sửa ngoài phạm vi không.
 
 ```text
-(Dán kết quả tại đây)
+$ git log --oneline
+ba4a25f docs(submission): real run evidence for 4.1-4.3 and review of sample-agent.diff
+09524c1 feat(ui): student filter, confirm/extend/complete actions, extension history, report card
+479fa4f feat(4.1-4.3): student filter, confirm, extra hours with history, complete with points, report API
+5b94c42 fix(4.1): sort sessions by date desc, start time asc, id asc; 400 on bad path ids
+d88a8d1 docs: add agent conventions, spec and step plan
+b48559a chore: initial starter-kit (unmodified)
+
+$ git diff --stat b48559a HEAD
+ AGENTS.md                                          |  46 +++
+ docs/PLAN.md                                       |  16 +
+ docs/SPEC.md                                       | 114 +++++++
+ submission.md                                      | 337 ++++++++++++++++++++-
+ .../com/tutorhub/controller/ReportController.java  |  25 ++
+ .../com/tutorhub/controller/SessionController.java |  32 +-
+ .../tutorhub/exception/GlobalExceptionHandler.java |   8 +
+ .../java/com/tutorhub/model/SessionExtension.java  |  56 ++++
+ .../java/com/tutorhub/model/TutoringSession.java   |   7 +
+ .../repository/SessionExtensionRepository.java     |   9 +
+ .../repository/TutoringSessionRepository.java      |   4 +-
+ .../java/com/tutorhub/service/ReportService.java   |  61 ++++
+ .../java/com/tutorhub/service/RequestValues.java   |  25 ++
+ .../java/com/tutorhub/service/SessionService.java  | 182 ++++++++++-
+ tutorhub-sessions/frontend/src/App.jsx             | 284 ++++++++++++++++-
+ tutorhub-sessions/frontend/src/api/sessionsApi.js  |  40 ++-
+ tutorhub-sessions/frontend/src/styles.css          |  10 +
+ 17 files changed, 1214 insertions(+), 42 deletions(-)
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+$ npm run build   (trong tutorhub-sessions/frontend)
+
+> tutorhub-frontend@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.29 kB
+dist/assets/index-CkExK91u.css    1.48 kB │ gzip:  0.63 kB
+dist/assets/index-DD24hMAK.js   153.13 kB │ gzip: 49.11 kB
+✓ built in 433ms
+
+$ git ls-files | grep -E "(^|/)\.env$|node_modules|/build/|\.gradle/"
+(không có tệp nào)
 ```
+
+Nhận xét phạm vi: chỉ sửa trong `tutorhub-sessions/backend/src`, `tutorhub-sessions/frontend/src` và tài liệu (`AGENTS.md`, `docs/`, `submission.md`), đúng phạm vi ghi trong AGENTS.md. Không sửa `init.sql`, `.env`, `sample-agent.diff`, `build.gradle`, `package.json`; không thêm thư viện. Kết quả trên chụp trước commit cuối cùng (commit này chỉ thêm mục 6 vào `submission.md`).
+
