@@ -55,6 +55,10 @@ public class TutoringSession {
   @Column(name = "completed_date")
   private LocalDate completedDate;
 
+  /** Hours really taught when the tutor shortened the session; null = taught the full booking. */
+  @Column(name = "taught_hours")
+  private Integer taughtHours;
+
   public Long getId() { return id; }
   public void setId(Long id) { this.id = id; }
 
@@ -100,4 +104,7 @@ public class TutoringSession {
 
   public LocalDate getCompletedDate() { return completedDate; }
   public void setCompletedDate(LocalDate completedDate) { this.completedDate = completedDate; }
+
+  public Integer getTaughtHours() { return taughtHours; }
+  public void setTaughtHours(Integer taughtHours) { this.taughtHours = taughtHours; }
 }
